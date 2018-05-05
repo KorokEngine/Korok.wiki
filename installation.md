@@ -31,7 +31,6 @@ A go workspace looks in practice:
       /golang.org/x/image
       /golang.org/x/mobile
 ```
-Git clone `image` package from `https://github.com/golang/image` and copy to `src/golang.org/x`.<br>
-Git clone `mobile` package from `https://github.com/golang/mobile` and copy to `src/golang.org/x`.
+Git clone `image` package from `https://github.com/golang/image` and `mobile` package from `https://github.com/golang/mobile`, then copy them to `/golang.org/x/`.
 
 
