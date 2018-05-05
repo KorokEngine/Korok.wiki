@@ -10,6 +10,28 @@ be installed:
 
 If any of the above dependency failed, you can just install it with the `go get` command.
 
+## System requirements
+korok use OpenGL as rendering backend, OpenAL/OpenSL for audio.
+
+**Windows(not tested)** 
+1. OpenGL v2.1
+2. OpenAL v1.1
+
+Most windows has a OpenGL version 1.1, maybe you should install v2.1 manually. See [here](https://www.khronos.org/opengl/wiki/Getting_Started) for more information.
+
+**Mac/OSX**
+1. OpenGL v3.3
+2. OpenAL v1.1
+
+**Android**
+1. OpenGL|ES v2.0
+2. OpenSL|ES 
+
+**iOS**
+1. OpenGL|ES v2.0
+2. OpenAL v1.1
+
+
 ## If you are in China
 
 For users in China suffering from g.f.w, it will fail to install  `golang/x/image` and `golang/x/mobile`. The following guide is for you.
