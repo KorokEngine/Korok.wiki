@@ -96,7 +96,9 @@ method to Create/Index/Delete component:
 2. **Comp(Entity)**   // Find the component belongs to the Entity.
 3. **Delete(Entity)** // Delete the componnet belongs to the Entity.
 
-The data in table is all efficiently organized in tightly packed contiguous array.
+The data in table is all efficiently organized in tightly packed contiguous array. Use `Comp(Entity)` method to 
+access component, it returns a pointer to the component. But never hold the pointer, it will change from frame to 
+frame(table can layout their data internally and process it as they want). 
 
 System performs actions on components, but system don't own components or entity or table. It only keep a ref
 to interested tables and operate on components. A table can be refed by any system, For example: both move-system
@@ -119,5 +121,15 @@ render_system := game.RenderSystem
 input_system := game.InputSystem
 ```
 
-For a more in-depth view of the engine, you are encouraged to read this documentation further.
+## Sprite and Texture
+
+In 2D games, sprite is an image that can be positioned in a larger scene. A texture, on the other hand,
+is the concept of a readable image in modern graphics APIs. Korok use `gfx.Tex2D` to describe a 2D
+(1D and 3D textures exist) texture, it consists of an ID, size and uv coordinates. When multiple
+ smaller images are combined into a single images, the resulting image is called a texture atlas(or sprite sheet).
+The samller images are refered by name(or by index) as `gfx.Tex2D` with it's size and uv.
+
+Generally, there is no sprite object in Korok, sprite is just a rename of `gfx.Tex2D`. `SpriteComp` is used 
+to draw a sprite(`Tex2d`), it's optimised(by batch) to handle large amount of small images. Graphics components
+must have a `Transform` component that used to position/scale/rotate an Entity。
 
