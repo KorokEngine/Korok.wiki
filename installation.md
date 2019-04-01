@@ -45,6 +45,13 @@ For users in China suffering from g.f.w, it will fail to install  `golang/x/imag
 
 Setup VPN for your git environment. Or use `git clone` to clone each of the  dependencies, then put them in the correct go-path.
 
+```
+$ mkdir -p $GOPATH/src/golang.org/x/
+$ cd $GOPATH/src/golang.org/x
+$ git clone git@github.com:golang/image.git
+$ git clone git@github.com:golang/mobile.git
+```
+
 A go workspace looks in practice:
 ```
  /bin
